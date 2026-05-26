@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #f2f3f8;
+  background: radial-gradient(circle at top, #22273a 0%, #111523 45%, #070a12 100%);
+  min-height: 100vh;
+}
+
+.site-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.topbar {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.topbar p {
+  margin: 0.35rem 0 0;
+  color: #b9bfd3;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 240px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.panel {
+  background: rgba(16, 21, 35, 0.8);
+  border: 1px solid #2f385a;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c7d1f8;
+}
+
+.controls ul {
+  padding-left: 1rem;
+  margin: 0;
+}
+
+.controls li {
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+
+kbd {
+  background: #1f2641;
+  border: 1px solid #3b4f8f;
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.85rem;
+}
+
+.hint {
+  margin-bottom: 0;
+  color: #a8b2da;
+}
+
+.arena-wrap {
+  position: relative;
+  border: 2px solid #33427a;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 540px;
+  box-shadow: 0 0 25px rgba(25, 33, 68, 0.5);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #02050b;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: rgba(5, 8, 17, 0.82);
+  z-index: 3;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h2 {
+  margin: 0 0 0.4rem;
+  font-size: 2rem;
+}
+
+.overlay p {
+  margin: 0 0 1rem;
+  color: #d7ddf3;
+}
+
+button {
+  border: 1px solid #6e8bff;
+  color: #e8edff;
+  background: #293b7d;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3850a6;
+}
+
+.meter-row {
+  margin-bottom: 1rem;
+}
+
+.meter-row span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #b8c3ef;
+}
+
+.meter {
+  width: 100%;
+  height: 12px;
+  background: #2c3250;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #475285;
+  margin-bottom: 0.25rem;
+}
+
+.meter > div {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #41f29f, #1dc172);
+}
+
+.meter.enemy > div {
+  background: linear-gradient(90deg, #ffbb55, #ff5a5a);
+}
+
+#statusLine {
+  margin: 0;
+  color: #c4cef3;
+  min-height: 1.5rem;
+}
+
+@media (max-width: 1080px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .arena-wrap {
+    order: -1;
+  }
+}

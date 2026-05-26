@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arena Duel - 3D FPS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <h1>Arena Duel</h1>
+      <p>1v1 first-person arena shooter</p>
+    </header>
+
+    <main class="game-layout">
+      <section class="panel controls">
+        <h2>Controls</h2>
+        <ul>
+          <li><kbd>Arrow Left</kbd> / <kbd>Arrow Right</kbd>: Turn</li>
+          <li><kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd>: Move forward / backward</li>
+          <li><kbd>Space</kbd>: Shoot</li>
+        </ul>
+        <p class="hint">Eliminate the computer opponent before it defeats you.</p>
+      </section>
+
+      <section class="arena-wrap">
+        <canvas id="game" width="960" height="540" aria-label="3D arena game"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <h2 id="overlayTitle">Round Over</h2>
+          <p id="overlayText"></p>
+          <button id="restartBtn" type="button">Play Again</button>
+        </div>
+      </section>
+
+      <section class="panel stats">
+        <h2>Match Info</h2>
+        <div class="meter-row">
+          <span>Player HP</span>
+          <div class="meter"><div id="playerBar"></div></div>
+          <strong id="playerHp">100</strong>
+        </div>
+        <div class="meter-row">
+          <span>Enemy HP</span>
+          <div class="meter enemy"><div id="enemyBar"></div></div>
+          <strong id="enemyHp">100</strong>
+        </div>
+        <p id="statusLine">Round in progress...</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
